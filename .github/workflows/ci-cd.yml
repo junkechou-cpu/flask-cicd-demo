@@ -84,8 +84,6 @@ jobs:
       - name: 健康检查
         run: |
           sleep 3
-          curl -fsS http://localhost:5050/health
-          echo
-          curl -fsS http://localhost:5050/
-          echo
+          docker exec flask-cicd-demo python -c "import urllib.request,sys; body=urllib.request.urlopen('http://127.0.0.1:5000/health').read().decode(); print(body); sys.exit(0 if 'healthy' in body else 1)"
+          docker port flask-cicd-demo
           docker ps --filter name=flask-cicd-demo
