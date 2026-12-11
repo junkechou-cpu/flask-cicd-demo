@@ -32,6 +32,8 @@ def divide():
     b = request.args.get("b", type=float)
     if a is None or b is None:
         return jsonify(error="参数 a、b 必须是数字"), 400
+    if b == 0:
+        return jsonify(error="除数不能为 0"), 400
     return jsonify(result=a / b)
 
 
